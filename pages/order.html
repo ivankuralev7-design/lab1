@@ -33,7 +33,6 @@
           </p>
 
           <form class="shop-form" action="#" method="post">
-            <!-- Группа 1: Заказ -->
             <fieldset>
               <legend>Параметры заказа</legend>
 
@@ -44,7 +43,7 @@
                   <option value="napoleon">Торт «Наполеон» — 2 950 ₽</option>
                   <option value="medovik">Торт «Медовик» — 2 500 ₽</option>
                   <option value="white-chocolate">
-                    Белый шоколад с миндалем — 500 ₽
+                    Белый шоколад с миндалем — 375 ₽
                   </option>
                   <option value="iris-candies">
                     Конфеты «Ирис» (200 г) — 298 ₽
@@ -82,7 +81,6 @@
               </div>
             </fieldset>
 
-            <!-- Группа 2: Контактные данные -->
             <fieldset>
               <legend>Контактные данные</legend>
 
@@ -131,17 +129,23 @@
               </div>
             </fieldset>
 
-            <!-- Группа 3: Доставка -->
             <fieldset>
               <legend>Доставка</legend>
 
               <div class="form-row">
                 <label for="order-city">Город</label>
+                <!-- <select id="order-city" name="city" required>
+                  <option value="">Выберите город доставки</option>
+                  <option value="saransk">Саранск</option>
+                  <option value="ardatov">Ардатов</option>
+                  <option value="arzamas">Арзамас</option>
+                </select> -->
                 <input
                   id="order-city"
                   name="city"
                   type="text"
                   placeholder="Саранск"
+                  minlength="2"
                   required
                 />
               </div>
@@ -180,7 +184,6 @@
               </div>
             </fieldset>
 
-            <!-- Группа 4: Оплата -->
             <fieldset>
               <legend>Способ оплаты</legend>
 

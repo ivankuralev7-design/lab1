@@ -1,13 +1,10 @@
-// js/app.js — интерактивный интерфейс кондитерской «Patisserie» (ЛР4)
-
 document.addEventListener("DOMContentLoaded", () => {
-  initBurgerMenu(); // все страницы
-  initQuickView(); // pages/catalog.html
-  initFavorites(); // pages/catalog.html (Вариант 8: Кондитерская)
-  initTabs(); // pages/product.html и pages/product2.html
+  initBurgerMenu();
+  initQuickView();
+  initFavorites();
+  initTabs();
 });
 
-/* ---------- 1. Бургер-меню ---------- */
 function initBurgerMenu() {
   const burger = document.querySelector(".burger");
   const nav = document.querySelector("#main-nav");
@@ -23,18 +20,15 @@ function initBurgerMenu() {
     setOpen(!nav.classList.contains("is-open"));
   });
 
-  // Закрытие при клике по ссылке в меню
   nav.addEventListener("click", (event) => {
     if (event.target.closest("a")) setOpen(false);
   });
 
-  // Закрытие по клавише Escape
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") setOpen(false);
   });
 }
 
-/* ---------- 2. Окно «Быстрый просмотр» ---------- */
 function initQuickView() {
   const modal = document.querySelector("#quick-view");
   const catalog = document.querySelector(".catalog");
@@ -75,32 +69,27 @@ function initQuickView() {
     if (lastFocused) lastFocused.focus();
   }
 
-  // Делегирование клика по кнопке «Быстрый просмотр»
   catalog.addEventListener("click", (event) => {
     const button = event.target.closest(".card__quick");
     if (!button) return;
     open(button.closest(".card"));
   });
 
-  // Закрытие по крестику или клику по тёмному фону
   modal.addEventListener("click", (event) => {
     if (event.target === modal || event.target.closest(".modal__close")) {
       close();
     }
   });
 
-  // Закрытие по Escape
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !modal.hidden) close();
   });
 }
 
-/* ---------- 3. Вариант 8: «В избранное» на карточках каталога ---------- */
 function initFavorites() {
   const catalog = document.querySelector(".catalog");
   if (!catalog) return;
 
-  // Один делегированный обработчик на весь контейнер каталога
   catalog.addEventListener("click", (event) => {
     const button = event.target.closest(".favorite");
     if (!button) return;
@@ -112,7 +101,6 @@ function initFavorites() {
   });
 }
 
-/* ---------- 4. Табы на страницах товаров ---------- */
 function initTabs() {
   const tabs = document.querySelector(".tabs");
   if (!tabs) return;
