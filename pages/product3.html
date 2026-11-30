@@ -5,18 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Белый шоколад ручной работы с цельным миндалем - Patisserie</title>
     <link rel="stylesheet" href="../css/style.css" />
+    <script src="../js/app.js" defer></script>
   </head>
   <body>
     <header>
       <div class="container">
         <div>
-          <a class="logo" href="../index.html"> Patisserie </a>
+          <a class="logo" href="../index.html">Patisserie</a>
         </div>
-        <nav>
+        <nav id="main-nav" aria-label="Главное меню">
           <a href="../index.html">Главная</a>
           <a href="catalog.html">Каталог</a>
-          <a href="product.html">Товар</a>
+          <a href="registration.html">Регистрация</a>
+          <a href="login.html">Войти</a>
+          <a href="order.html">Оформить заказ</a>
         </nav>
+        <button
+          type="button"
+          class="burger"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="main-nav"
+        >
+          ☰
+        </button>
       </div>
     </header>
     <main>
@@ -25,11 +37,7 @@
           <h1>Белый шоколад ручной работы с цельным миндалем</h1>
           <p>Категория: Шоколад и конфеты</p>
           <p>Цена: <strong>370 ₽</strong></p>
-          <p>
-            Шоколад произведен из высококачественного Бельгийского сырья. Такой
-            выбор обусловлен тем, что бельгийский шоколад по праву считается
-            эталоном качества на рынке шоколадной продукции всего мира.
-          </p>
+
           <img
             class="product-image"
             src="../images/whitechocolate.jpg"
@@ -37,47 +45,102 @@
             alt="Шоколад 'Белый с миндалем'"
           />
 
-          <h2>Характеристики</h2>
-          <table class="specs">
-            <tr>
-              <th colspan="2">Энергетическая ценность на 100 г</th>
-            </tr>
-            <tr>
-              <td>Белки</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td>Жиры</td>
-              <td>41.7</td>
-            </tr>
-            <tr>
-              <td>Углеводы</td>
-              <td>40.0</td>
-            </tr>
-            <tr>
-              <td>Килокалории</td>
-              <td>590</td>
-            </tr>
-          </table>
+          <!-- Табы -->
+          <div class="tabs">
+            <div class="tabs__nav" role="tablist">
+              <button
+                type="button"
+                class="tabs__btn is-active"
+                role="tab"
+                aria-selected="true"
+                data-tab="desc"
+              >
+                Описание
+              </button>
+              <button
+                type="button"
+                class="tabs__btn"
+                role="tab"
+                aria-selected="false"
+                data-tab="specs"
+              >
+                Характеристики и состав
+              </button>
+              <button
+                type="button"
+                class="tabs__btn"
+                role="tab"
+                aria-selected="false"
+                data-tab="reviews"
+              >
+                Отзывы
+              </button>
+            </div>
 
-          <h2>Состав:</h2>
-          <p>
-            Сахар, масло какао, ядра миндаля, сухое цельное молоко, сухая
-            молочная сыворотка, эмульгатор (соевый лецитин), ароматизатор
-            (натуральная ваниль).
-          </p>
+            <div class="tabs__panel" role="tabpanel" data-panel="desc">
+              <p>
+                Шоколад произведен из высококачественного Бельгийского сырья.
+                Такой выбор обусловлен тем, что бельгийский шоколад по праву
+                считается эталоном качества на рынке шоколадной продукции всего
+                мира.
+              </p>
+              <h2>Преимущества</h2>
+              <ul class="features">
+                <li>Мы делаем десерты только из 100% натуральных продуктов</li>
+                <li>
+                  Шоколадная плитка приготовлена с любовью и заботой о здоровье
+                </li>
+                <li>Нежный вкус</li>
+              </ul>
+            </div>
 
-          <h2>Преимущества</h2>
-          <ul class="features">
-            <li>Мы делаем десерты только из 100% натуральных продуктов</li>
-            <li>
-              Шоколадная плитка приготовлена с любовью и заботой о здоровье
-            </li>
-            <li>Нежный вкус</li>
-          </ul>
+            <div class="tabs__panel" role="tabpanel" data-panel="specs" hidden>
+              <h2>Характеристики</h2>
+              <table class="specs">
+                <tr>
+                  <th colspan="2">Энергетическая ценность на 100 г</th>
+                </tr>
+                <tr>
+                  <td>Белки</td>
+                  <td>11</td>
+                </tr>
+                <tr>
+                  <td>Жиры</td>
+                  <td>41.7</td>
+                </tr>
+                <tr>
+                  <td>Углеводы</td>
+                  <td>40.0</td>
+                </tr>
+                <tr>
+                  <td>Килокалории</td>
+                  <td>590</td>
+                </tr>
+              </table>
 
-          <p><a class="button" href="#"> Добавить в корзину </a></p>
-          <p><a class="button" href="catalog.html"> Вернуться в каталог </a></p>
+              <h2>Состав:</h2>
+              <p>
+                Сахар, масло какао, ядра миндаля, сухое цельное молоко, сухая
+                молочная сыворотка, эмульгатор (соевый лецитин), ароматизатор
+                (натуральная ваниль).
+              </p>
+            </div>
+
+            <div
+              class="tabs__panel"
+              role="tabpanel"
+              data-panel="reviews"
+              hidden
+            >
+              <p>
+                <strong>Мария П.:</strong> Очень нежный шоколад, миндаль цельный
+                и хрустящий!
+              </p>
+            </div>
+          </div>
+
+          <p><a class="button" href="order.html">Оформить заказ</a></p>
+          <p><a class="button" href="catalog.html">Вернуться в каталог</a></p>
         </article>
       </div>
     </main>

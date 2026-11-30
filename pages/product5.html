@@ -5,18 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Каравай с солью - Patisserie</title>
     <link rel="stylesheet" href="../css/style.css" />
+    <script src="../js/app.js" defer></script>
   </head>
   <body>
     <header>
       <div class="container">
         <div>
-          <a class="logo" href="../index.html"> Patisserie </a>
+          <a class="logo" href="../index.html">Patisserie</a>
         </div>
-        <nav>
+        <nav id="main-nav" aria-label="Главное меню">
           <a href="../index.html">Главная</a>
           <a href="catalog.html">Каталог</a>
-          <a href="product.html">Товар</a>
+          <a href="registration.html">Регистрация</a>
+          <a href="login.html">Войти</a>
+          <a href="order.html">Оформить заказ</a>
         </nav>
+        <button
+          type="button"
+          class="burger"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="main-nav"
+        >
+          ☰
+        </button>
       </div>
     </header>
     <main>
@@ -25,11 +37,7 @@
           <h1>Каравай с солью</h1>
           <p>Категория: Выпечка на заказ</p>
           <p>Цена: <strong>900 ₽</strong></p>
-          <p>
-            Каравай - традиционный русский свадебный хлеб, символ счастья и
-            достатка, украшенный тестяными узорами и калиной, подаваемый на
-            рушнике с особыми обрядами.
-          </p>
+
           <img
             class="product-image"
             src="../images/karavay.jpg"
@@ -37,50 +45,105 @@
             alt="Хлебобулочное изделие 'Каравай с солью'"
           />
 
-          <h2>Характеристики</h2>
-          <table class="specs">
-            <tr>
-              <th colspan="2">Энергетическая ценность на 100 г</th>
-            </tr>
-            <tr>
-              <td>Белки</td>
-              <td>8</td>
-            </tr>
-            <tr>
-              <td>Жиры</td>
-              <td>4</td>
-            </tr>
-            <tr>
-              <td>Углеводы</td>
-              <td>45.7</td>
-            </tr>
-            <tr>
-              <td>Килокалории</td>
-              <td>340</td>
-            </tr>
-          </table>
+          <!-- Табы -->
+          <div class="tabs">
+            <div class="tabs__nav" role="tablist">
+              <button
+                type="button"
+                class="tabs__btn is-active"
+                role="tab"
+                aria-selected="true"
+                data-tab="desc"
+              >
+                Описание
+              </button>
+              <button
+                type="button"
+                class="tabs__btn"
+                role="tab"
+                aria-selected="false"
+                data-tab="specs"
+              >
+                Характеристики и состав
+              </button>
+              <button
+                type="button"
+                class="tabs__btn"
+                role="tab"
+                aria-selected="false"
+                data-tab="reviews"
+              >
+                Отзывы
+              </button>
+            </div>
 
-          <h2>Состав:</h2>
-          <p>
-            Состав: мука, молоко, сахар, яйцо, соль,дрожжи, растительное масло,
-            сливочное масло. Возможен постный вариант пирога.
-          </p>
+            <div class="tabs__panel" role="tabpanel" data-panel="desc">
+              <p>
+                Каравай - традиционный русский свадебный хлеб, символ счастья и
+                достатка, украшенный тестяными узорами и калиной, подаваемый на
+                рушнике с особыми обрядами.
+              </p>
+              <h2>Преимущества</h2>
+              <ul class="features">
+                <li>
+                  Символ гостеприимства: это наивысший знак уважения, почета и
+                  искренней радости от встречи с гостями.
+                </li>
+                <li>
+                  Пожелание благополучия: хлеб олицетворяет богатство и сытую
+                  жизнь, а соль считалась оберегом от злых сил и символом
+                  чистоты души.
+                </li>
+                <li>Готовится с любовью.</li>
+              </ul>
+            </div>
 
-          <h2>Преимущества</h2>
-          <ul class="features">
-            <li>
-              Символ гостеприимства: это наивысший знак уважения, почета и
-              искренней радости от встречи с гостями.
-            </li>
-            <li>
-              Пожелание благополучия: хлеб олицетворяет богатство и сытую жизнь,
-              а соль считалась оберегом от злых сил и символом чистоты души.
-            </li>
-            <li>Готовится с любовью.</li>
-          </ul>
+            <div class="tabs__panel" role="tabpanel" data-panel="specs" hidden>
+              <h2>Характеристики</h2>
+              <table class="specs">
+                <tr>
+                  <th colspan="2">Энергетическая ценность на 100 г</th>
+                </tr>
+                <tr>
+                  <td>Белки</td>
+                  <td>8</td>
+                </tr>
+                <tr>
+                  <td>Жиры</td>
+                  <td>4</td>
+                </tr>
+                <tr>
+                  <td>Углеводы</td>
+                  <td>45.7</td>
+                </tr>
+                <tr>
+                  <td>Килокалории</td>
+                  <td>340</td>
+                </tr>
+              </table>
 
-          <p><a class="button" href="#"> Добавить в корзину </a></p>
-          <p><a class="button" href="catalog.html"> Вернуться в каталог </a></p>
+              <h2>Состав:</h2>
+              <p>
+                Состав: мука, молоко, сахар, яйцо, соль, дрожжи, растительное
+                масло, сливочное масло. Возможен постный вариант пирога.
+              </p>
+            </div>
+
+            <div
+              class="tabs__panel"
+              role="tabpanel"
+              data-panel="reviews"
+              hidden
+            >
+              <p>
+                <strong>Ольга Н.:</strong> Заказывали на свадьбу — очень
+                красивый декор из теста и пышный мякиш!
+              </p>
+            </div>
+          </div>
+
+          <p><a class="button" href="order.html">Оформить заказ</a></p>
+          <p><a class="button" href="catalog.html">Вернуться в каталог</a></p>
         </article>
       </div>
     </main>

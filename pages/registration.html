@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Регистрация — Patisserie</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <script src="../js/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div>
+          <a class="logo" href="../index.html">Patisserie</a>
+        </div>
+        <nav id="main-nav" aria-label="Главное меню">
+          <a href="../index.html">Главная</a>
+          <a href="catalog.html">Каталог</a>
+          <a href="registration.html">Регистрация</a>
+          <a href="login.html">Войти</a>
+          <a href="order.html">Оформить заказ</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <div class="form-page">
+          <h1>Регистрация</h1>
+          <p>
+            Создайте аккаунт в кондитерской Patisserie, чтобы быстрее оформлять
+            заказы и сохранять адреса доставки.
+          </p>
+
+          <form class="shop-form" action="#" method="post">
+            <div class="form-row">
+              <label for="reg-name">Имя</label>
+              <input
+                id="reg-name"
+                name="name"
+                type="text"
+                placeholder="Введите ваше имя"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <label for="reg-surname">Фамилия</label>
+              <input
+                id="reg-surname"
+                name="surname"
+                type="text"
+                placeholder="Введите вашу фамилию"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <label for="reg-email">Электронная почта</label>
+              <input
+                id="reg-email"
+                name="email"
+                type="email"
+                placeholder="example@mail.ru"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <label for="reg-phone">Телефон</label>
+              <input
+                id="reg-phone"
+                name="phone"
+                type="tel"
+                placeholder="+7 (999) 123-45-67"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <label for="reg-password">Пароль (минимум 6 символов)</label>
+              <input
+                id="reg-password"
+                name="password"
+                type="password"
+                minlength="6"
+                placeholder="Придумайте пароль"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <label for="reg-password-confirm">Повторите пароль</label>
+              <input
+                id="reg-password-confirm"
+                name="password_confirm"
+                type="password"
+                minlength="6"
+                placeholder="Повторите введённый пароль"
+                required
+              />
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" name="agreement" required />
+              <span
+                >Я согласен с правилами сайта и обработкой персональных
+                данных</span
+              >
+            </label>
+
+            <button class="button" type="submit">Зарегистрироваться</button>
+
+            <p class="form-note">
+              Уже есть аккаунт? <a href="login.html">Войти</a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>© 2026 Patisserie</p>
+        <p>Интернет-магазин учебного проекта</p>
+      </div>
+    </footer>
+  </body>
+</html>

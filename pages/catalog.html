@@ -3,21 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Patisserie</title>
+    <title>Каталог — Patisserie</title>
     <link rel="stylesheet" href="../css/style.css" />
+    <script src="../js/app.js" defer></script>
   </head>
 
   <body>
     <header>
       <div class="container">
         <div>
-          <a class="logo" href="../index.html"> Patisserie </a>
+          <a class="logo" href="../index.html">Patisserie</a>
         </div>
-        <nav>
+        <nav id="main-nav" aria-label="Главное меню">
           <a href="../index.html">Главная</a>
           <a href="catalog.html">Каталог</a>
-          <a href="product.html">Товар</a>
+          <a href="registration.html">Регистрация</a>
+          <a href="login.html">Войти</a>
+          <a href="order.html">Оформить заказ</a>
         </nav>
+        <button
+          type="button"
+          class="burger"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="main-nav"
+        >
+          ☰
+        </button>
       </div>
     </header>
     <main>
@@ -28,51 +40,174 @@
           В каталоге представлены товары для праздников, семейных обедов и
           других случаев.
         </p>
-        <div class="products">
-          <article class="product-card">
-            <h2>Торт "Наполеон"</h2>
+        <div class="products catalog">
+          <article
+            class="product-card card"
+            data-description="Классический французский торт из хрустящего слоёного теста с нежным заварным кремом и натуральной ванилью."
+          >
+            <img
+              class="card__image"
+              src="../images/Napoleon.jpg"
+              alt="Торт Наполеон"
+            />
+            <h2>Торт «Наполеон»</h2>
             <p>Категория: Торты</p>
             <p class="price">Цена: 2 950 ₽</p>
-            <a class="button" href="product.html"> Подробнее </a>
+            <div class="card__actions">
+              <button type="button" class="favorite" aria-pressed="false">
+                ♡ В избранное
+              </button>
+              <button type="button" class="card__quick">
+                Быстрый просмотр
+              </button>
+              <a class="button card__details" href="product.html">Подробнее</a>
+            </div>
           </article>
-          <article class="product-card">
-            <h2>Торт "Медовик"</h2>
+
+          <article
+            class="product-card card"
+            data-description="Ароматные медовые коржи на натуральном цветочном мёде с нежным сметанным кремом и лёгкой кислинкой лайма."
+          >
+            <img
+              class="card__image"
+              src="../images/medovik.jpg"
+              alt="Торт Медовик"
+            />
+            <h2>Торт «Медовик»</h2>
             <p>Категория: Торты</p>
             <p class="price">Цена: 2 500 ₽</p>
-            <a class="button" href="product2.html"> Подробнее </a>
+            <div class="card__actions">
+              <button type="button" class="favorite" aria-pressed="false">
+                ♡ В избранное
+              </button>
+              <button type="button" class="card__quick">
+                Быстрый просмотр
+              </button>
+              <a class="button card__details" href="product2.html">Подробнее</a>
+            </div>
           </article>
-          <article class="product-card">
+
+          <article
+            class="product-card card"
+            data-description="Плитка нежного ремесленного белого шоколада с обжаренным цельным миндалём."
+          >
+            <img
+              class="card__image"
+              src="../images/whitechocolate.jpg"
+              alt="Белый шоколад с миндалем"
+            />
             <h2>Белый шоколад с миндалем</h2>
             <p>Категория: Шоколад и конфеты</p>
-            <p class="price">Цена: 500 ₽</p>
-            <a class="button" href="product3.html"> Подробнее </a>
+            <p class="price">Цена: 370 ₽</p>
+            <div class="card__actions">
+              <button type="button" class="favorite" aria-pressed="false">
+                ♡ В избранное
+              </button>
+              <button type="button" class="card__quick">
+                Быстрый просмотр
+              </button>
+              <a class="button card__details" href="product3.html">Подробнее</a>
+            </div>
           </article>
-          <article class="product-card">
-            <h2>"Конфеты Ирис 200г"</h2>
+
+          <article
+            class="product-card card"
+            data-description="Сливочный ирис ручной работы на фермерских сливках и сливочном масле, упаковка 200 г."
+          >
+            <img
+              class="card__image"
+              src="../images/iris.jpg"
+              alt="Конфеты Ирис 200г"
+            />
+            <h2>Конфеты «Ирис» 200г</h2>
             <p>Категория: Шоколад и конфеты</p>
             <p class="price">Цена: 298 ₽</p>
-            <a class="button" href="product4.html"> Подробнее </a>
+            <div class="card__actions">
+              <button type="button" class="favorite" aria-pressed="false">
+                ♡ В избранное
+              </button>
+              <button type="button" class="card__quick">
+                Быстрый просмотр
+              </button>
+              <a class="button card__details" href="product4.html">Подробнее</a>
+            </div>
           </article>
-          <article class="product-card">
-            <h2>Хлебобулочное изделие "Каравай с солью"</h2>
+
+          <article
+            class="product-card card"
+            data-description="Пышный праздничный каравай с румяной корочкой и традиционным украшением из теста."
+          >
+            <img
+              class="card__image"
+              src="../images/karavay.jpg"
+              alt="Каравай с солью"
+            />
+            <h2>Хлебобулочное изделие «Каравай с солью»</h2>
             <p>Категория: Выпечка на заказ</p>
             <p class="price">Цена: 900 ₽</p>
-            <a class="button" href="product5.html"> Подробнее </a>
+            <div class="card__actions">
+              <button type="button" class="favorite" aria-pressed="false">
+                ♡ В избранное
+              </button>
+              <button type="button" class="card__quick">
+                Быстрый просмотр
+              </button>
+              <a class="button card__details" href="product5.html">Подробнее</a>
+            </div>
           </article>
-          <article class="product-card">
+
+          <article
+            class="product-card card"
+            data-description="Сдобный пасхальный кулич с изюмом, цукатами и воздушной белковой глазурью."
+          >
+            <img
+              class="card__image"
+              src="../images/kulich.jpg"
+              alt="Кулич Пасхальный"
+            />
             <h2>Кулич Пасхальный</h2>
             <p>Категория: Выпечка на заказ</p>
             <p class="price">Цена: 1 200 ₽</p>
-            <a class="button" href="product6.html"> Подробнее </a>
+            <div class="card__actions">
+              <button type="button" class="favorite" aria-pressed="false">
+                ♡ В избранное
+              </button>
+              <button type="button" class="card__quick">
+                Быстрый просмотр
+              </button>
+              <a class="button card__details" href="product6.html">Подробнее</a>
+            </div>
           </article>
         </div>
       </div>
     </main>
+
     <footer>
       <div class="container">
         <p>© 2026 Patisserie</p>
         <p>Интернет-магазин учебного проекта</p>
       </div>
     </footer>
+
+    <!-- Модальное окно «Быстрый просмотр» -->
+    <div
+      class="modal"
+      id="quick-view"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="quick-view-title"
+      hidden
+    >
+      <div class="modal__content">
+        <button type="button" class="modal__close" aria-label="Закрыть">
+          &times;
+        </button>
+        <img class="modal__image" src="../images/placeholder.jpg" alt="" />
+        <h2 class="modal__title" id="quick-view-title"></h2>
+        <p class="modal__price"></p>
+        <p class="modal__desc"></p>
+        <a class="button modal__link" href="#">Подробнее о товаре</a>
+      </div>
+    </div>
   </body>
 </html>

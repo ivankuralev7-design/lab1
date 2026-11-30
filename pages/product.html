@@ -3,35 +3,41 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Торт "Наполеон" - Patisserie</title>
+    <title>Торт «Наполеон» — Patisserie</title>
     <link rel="stylesheet" href="../css/style.css" />
+    <script src="../js/app.js" defer></script>
   </head>
   <body>
     <header>
       <div class="container">
         <div>
-          <a class="logo" href="../index.html"> Patisserie </a>
+          <a class="logo" href="../index.html">Patisserie</a>
         </div>
-
-        <nav>
+        <nav id="main-nav" aria-label="Главное меню">
           <a href="../index.html">Главная</a>
           <a href="catalog.html">Каталог</a>
-          <a href="product.html">Товар</a>
+          <a href="registration.html">Регистрация</a>
+          <a href="login.html">Войти</a>
+          <a href="order.html">Оформить заказ</a>
         </nav>
+        <button
+          type="button"
+          class="burger"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="main-nav"
+        >
+          ☰
+        </button>
       </div>
     </header>
     <main>
       <div class="container">
         <article class="product-page">
-          <h1>Торт "Наполеон"</h1>
+          <h1>Торт «Наполеон»</h1>
           <p>Категория: Торты и пирожные</p>
-
           <p>Цена: <strong>2 950 ₽</strong></p>
 
-          <p>
-            Торт "Наполеон" — классический французский торт с нежным тестом и
-            воздушной начинкой.
-          </p>
           <img
             class="product-image"
             src="../images/Napoleon.jpg"
@@ -39,56 +45,108 @@
             height="200"
             alt="Торт 'Наполеон'"
           />
-          <h2>Характеристики</h2>
 
-          <table class="specs">
-            <tr>
-              <th>Энергетическая ценность на 100 г</th>
-            </tr>
+          <!-- Табы -->
+          <div class="tabs">
+            <div class="tabs__nav" role="tablist">
+              <button
+                type="button"
+                class="tabs__btn is-active"
+                role="tab"
+                aria-selected="true"
+                data-tab="desc"
+              >
+                Описание
+              </button>
+              <button
+                type="button"
+                class="tabs__btn"
+                role="tab"
+                aria-selected="false"
+                data-tab="specs"
+              >
+                Характеристики и состав
+              </button>
+              <button
+                type="button"
+                class="tabs__btn"
+                role="tab"
+                aria-selected="false"
+                data-tab="reviews"
+              >
+                Отзывы
+              </button>
+            </div>
 
-            <tr>
-              <td>Белки</td>
-              <td>5.6</td>
-            </tr>
+            <div class="tabs__panel" role="tabpanel" data-panel="desc">
+              <p>
+                Торт «Наполеон» — классический французский торт с нежным тестом
+                и воздушной начинкой.
+              </p>
+              <h2>Преимущества</h2>
+              <ul class="features">
+                <li>Мы делаем десерты только из 100% натуральных продуктов</li>
+                <li>Торт приготовлен с любовью и заботой о здоровье</li>
+                <li>Торт вкусный</li>
+                <li>Не похож на наполеона</li>
+              </ul>
+            </div>
 
-            <tr>
-              <td>Жиры</td>
-              <td>30.2</td>
-            </tr>
+            <div class="tabs__panel" role="tabpanel" data-panel="specs" hidden>
+              <h2>Характеристики</h2>
+              <table class="specs">
+                <tr>
+                  <th colspan="2">Энергетическая ценность на 100 г</th>
+                </tr>
+                <tr>
+                  <td>Белки</td>
+                  <td>5.6</td>
+                </tr>
+                <tr>
+                  <td>Жиры</td>
+                  <td>30.2</td>
+                </tr>
+                <tr>
+                  <td>Углеводы</td>
+                  <td>25.8</td>
+                </tr>
+                <tr>
+                  <td>Килокалории</td>
+                  <td>400</td>
+                </tr>
+              </table>
 
-            <tr>
-              <td>Углеводы</td>
-              <td>25.8</td>
-            </tr>
-            <tr>
-              <td>Килокалории</td>
-              <td>400</td>
-            </tr>
-          </table>
+              <h2>Состав:</h2>
+              <p>
+                Сахар, мука пшеничная в/с, соль, сливки 33%, масло сливочное
+                82.5%, молоко цельное, экстракт ванили, молоко сгущенное, вода,
+                мороженое ванильное. Внимание, продукт содержит: глютен,
+                лактозу, молоко, пшеницу.
+              </p>
+            </div>
 
-          <h2>Состав:</h2>
+            <div
+              class="tabs__panel"
+              role="tabpanel"
+              data-panel="reviews"
+              hidden
+            >
+              <p>
+                <strong>Анна К.:</strong> Очень нежный крем, коржи пропитаны
+                идеально! Заказывали на семейный праздник.
+              </p>
+              <p>
+                <strong>Дмитрий В.:</strong> Настоящий вкус детства, совсем не
+                приторный.
+              </p>
+            </div>
+          </div>
+
           <p>
-            Сахар, мука пшеничная в/с, соль, сливки 33%, масло сливочное 82.5%,
-            молоко цельное, экстракт ванили, молоко сгущенное, вода, мороженое
-            ванильное Внимание, продукт содержит: глютен, лактозу, молоко,
-            пшеницу.
+            <a class="button" href="order.html">Оформить заказ</a>
           </p>
-          <h2>Преимущества</h2>
-
-          <ul class="features">
-            <li>Мы делаем десерты только из 100% натуральных продуктов</li>
-
-            <li>Торт приготовлен с любовью и заботой о здоровье</li>
-
-            <li>Торт вкусный</li>
-
-            <li>Не похож на наполеона</li>
-          </ul>
           <p>
-            <a class="button" href="#"> Добавить в корзину </a>
-          </p>
-          <p>
-            <a class="button" href="catalog.html"> Вернуться в каталог </a>
+            <a class="button" href="catalog.html">Вернуться в каталог</a>
           </p>
         </article>
       </div>
@@ -96,7 +154,6 @@
     <footer>
       <div class="container">
         <p>© 2026 Patisserie</p>
-
         <p>Интернет-магазин учебного проекта</p>
       </div>
     </footer>

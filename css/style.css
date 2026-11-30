@@ -144,13 +144,7 @@ main p {
 
   box-shadow: 0 16px 40px var(--color-primary);
 }
-/* .products {
-  display: grid;
 
-  grid-template-columns: repeat(3, 1fr);
-
-  gap: 24px;
-} */
 .products {
   display: grid;
 
@@ -267,7 +261,7 @@ footer .container {
 .products {
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
 }
-/* @media (max-width: 600px) {
+@media (max-width: 600px) {
   .container {
     width: min(100% - 24px, var(--container-width));
   }
@@ -292,8 +286,365 @@ footer .container {
   footer .container {
     flex-direction: column;
   }
-    
-} */
-/* underlinenap :hover {
-  text-decoration: underline;
-} */
+}
+header .container {
+  min-height: 64px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+/* --- Стили для форм (ЛР №3) --- */
+.form-page {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.shop-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 24px;
+  padding: 30px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-row label {
+  font-weight: 600;
+}
+
+.form-row input,
+.form-row select,
+.form-row textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font: inherit;
+  color: var(--color-text);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Состояние фокуса */
+.form-row input:focus,
+.form-row select:focus,
+.form-row textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(116, 59, 82, 0.2);
+}
+
+/* Валидация полей */
+.shop-form input:invalid:not(:placeholder-shown),
+.shop-form select:invalid:focus {
+  border-color: #dc2626;
+}
+
+.shop-form input:valid:not(:placeholder-shown),
+.shop-form select:valid {
+  border-color: #16a34a;
+}
+
+/* Группировка полей */
+fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+}
+
+legend {
+  padding: 0 8px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* Чекбоксы и радиокнопки */
+.radio-row,
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.radio-row input,
+.checkbox-row input {
+  width: auto;
+  margin-top: 4px;
+  accent-color: var(--color-primary);
+}
+
+/* Кнопка отправки формы */
+.shop-form button.button {
+  border: none;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.form-note {
+  margin: 0;
+  font-size: 15px;
+}
+
+.form-note a {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* Адаптивность для мобильных экранов */
+@media (max-width: 600px) {
+  .container {
+    width: min(100% - 24px, var(--container-width));
+  }
+
+  header .container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .categories-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .shop-form {
+    padding: 20px;
+  }
+
+  fieldset {
+    padding: 16px;
+  }
+
+  footer .container {
+    flex-direction: column;
+  }
+}
+/* ===== ЛР4: Бургер-меню ===== */
+header {
+  position: relative;
+}
+
+.burger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--color-background);
+  background: transparent;
+  border: 1px solid var(--color-background);
+  border-radius: var(--radius-small);
+  cursor: pointer;
+}
+
+.burger:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* На узком экране прячем обычное меню, пока нет класса is-open */
+@media (max-width: 767px) {
+  #main-nav {
+    display: none;
+  }
+
+  #main-nav.is-open {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 16px 24px;
+    background-color: var(--color-primary);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 50;
+  }
+}
+
+/* На широком экране кнопку прячем, меню всегда в строку */
+@media (min-width: 768px) {
+  .burger {
+    display: none;
+  }
+
+  #main-nav,
+  #main-nav.is-open {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+    position: static;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+}
+
+/* ===== ЛР4: Карточки каталога, «В избранное» и кнопка просмотра ===== */
+.card__image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: var(--radius-small);
+  margin-bottom: 12px;
+}
+
+.card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.card__actions .button {
+  text-align: center;
+}
+
+.card__quick,
+.favorite {
+  padding: 10px 14px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-primary);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-small);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.card__quick:hover,
+.favorite:hover {
+  background-color: var(--color-background);
+}
+
+.favorite.is-active {
+  color: var(--color-white);
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.card__quick:focus-visible,
+.favorite:focus-visible,
+.modal__close:focus-visible,
+.tabs__btn:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* ===== ЛР4: Модальное окно «Быстрый просмотр» ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal__content {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow: auto;
+  padding: 24px;
+  background: var(--color-white);
+  border-radius: var(--radius-large);
+}
+
+.modal__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 40px;
+  height: 40px;
+  font-size: 1.5rem;
+  color: var(--color-text);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.modal__image {
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+  margin-bottom: 12px;
+  border-radius: var(--radius-small);
+}
+
+.modal__price {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+/* ===== ЛР4: Табы на странице товара ===== */
+.tabs {
+  margin: 24px 0;
+}
+
+.tabs__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 2px solid var(--color-border);
+}
+
+.tabs__btn {
+  padding: 10px 16px;
+  font: inherit;
+  color: var(--color-text);
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+}
+
+.tabs__btn.is-active {
+  color: var(--color-primary);
+  font-weight: 700;
+  border-bottom-color: var(--color-primary);
+}
+
+.tabs__panel {
+  padding: 16px 0;
+}

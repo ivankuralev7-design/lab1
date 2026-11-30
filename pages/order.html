@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Оформление заказа — Patisserie</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <script src="../js/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div>
+          <a class="logo" href="../index.html">Patisserie</a>
+        </div>
+        <nav id="main-nav" aria-label="Главное меню">
+          <a href="../index.html">Главная</a>
+          <a href="catalog.html">Каталог</a>
+          <a href="registration.html">Регистрация</a>
+          <a href="login.html">Войти</a>
+          <a href="order.html">Оформить заказ</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <div class="form-page">
+          <h1>Оформление заказа</h1>
+          <p>
+            Выберите десерт, укажите адрес и удобное время доставки свежей
+            выпечки.
+          </p>
+
+          <form class="shop-form" action="#" method="post">
+            <!-- Группа 1: Заказ -->
+            <fieldset>
+              <legend>Параметры заказа</legend>
+
+              <div class="form-row">
+                <label for="order-product">Выберите товар</label>
+                <select id="order-product" name="product" required>
+                  <option value="">-- Выберите позицию из каталога --</option>
+                  <option value="napoleon">Торт «Наполеон» — 2 950 ₽</option>
+                  <option value="medovik">Торт «Медовик» — 2 500 ₽</option>
+                  <option value="white-chocolate">
+                    Белый шоколад с миндалем — 500 ₽
+                  </option>
+                  <option value="iris-candies">
+                    Конфеты «Ирис» (200 г) — 298 ₽
+                  </option>
+                  <option value="karavai">
+                    Хлебобулочное изделие «Каравай с солью» — 900 ₽
+                  </option>
+                  <option value="kulich">Кулич Пасхальный — 1 200 ₽</option>
+                </select>
+              </div>
+
+              <div class="form-row">
+                <label for="order-quantity">Количество (от 1 до 10 шт.)</label>
+                <input
+                  id="order-quantity"
+                  name="quantity"
+                  type="number"
+                  min="1"
+                  max="10"
+                  value="1"
+                  required
+                />
+              </div>
+
+              <div class="form-row">
+                <label for="order-card-text">
+                  Текст поздравительной открытки (необязательно)
+                </label>
+                <input
+                  id="order-card-text"
+                  name="card_text"
+                  type="text"
+                  placeholder="Например: С Днём рождения!"
+                />
+              </div>
+            </fieldset>
+
+            <!-- Группа 2: Контактные данные -->
+            <fieldset>
+              <legend>Контактные данные</legend>
+
+              <div class="form-row">
+                <label for="order-name">Имя</label>
+                <input
+                  id="order-name"
+                  name="name"
+                  type="text"
+                  placeholder="Иван"
+                  required
+                />
+              </div>
+
+              <div class="form-row">
+                <label for="order-surname">Фамилия</label>
+                <input
+                  id="order-surname"
+                  name="surname"
+                  type="text"
+                  placeholder="Иванов"
+                  required
+                />
+              </div>
+
+              <div class="form-row">
+                <label for="order-phone">Телефон</label>
+                <input
+                  id="order-phone"
+                  name="phone"
+                  type="tel"
+                  placeholder="+7 (999) 123-45-67"
+                  required
+                />
+              </div>
+
+              <div class="form-row">
+                <label for="order-email">Электронная почта</label>
+                <input
+                  id="order-email"
+                  name="email"
+                  type="email"
+                  placeholder="example@mail.ru"
+                  required
+                />
+              </div>
+            </fieldset>
+
+            <!-- Группа 3: Доставка -->
+            <fieldset>
+              <legend>Доставка</legend>
+
+              <div class="form-row">
+                <label for="order-city">Город</label>
+                <input
+                  id="order-city"
+                  name="city"
+                  type="text"
+                  placeholder="Саранск"
+                  required
+                />
+              </div>
+
+              <div class="form-row">
+                <label for="order-address">Адрес доставки</label>
+                <input
+                  id="order-address"
+                  name="address"
+                  type="text"
+                  placeholder="Улица, дом, квартира"
+                  required
+                />
+              </div>
+
+              <div class="form-row">
+                <label for="order-date">Желаемая дата доставки</label>
+                <input
+                  id="order-date"
+                  name="delivery_date"
+                  type="date"
+                  required
+                />
+              </div>
+
+              <div class="form-row">
+                <label for="order-delivery">Способ доставки</label>
+                <select id="order-delivery" name="delivery" required>
+                  <option value="">Выберите способ получения</option>
+                  <option value="pickup">Самовывоз из кондитерской</option>
+                  <option value="courier">Курьером по городу</option>
+                  <option value="express">
+                    Срочная доставка (в течение 2 часов)
+                  </option>
+                </select>
+              </div>
+            </fieldset>
+
+            <!-- Группа 4: Оплата -->
+            <fieldset>
+              <legend>Способ оплаты</legend>
+
+              <label class="radio-row">
+                <input type="radio" name="payment" value="card" required />
+                <span>Банковской картой онлайн</span>
+              </label>
+
+              <label class="radio-row">
+                <input type="radio" name="payment" value="sbp" />
+                <span>Система быстрых платежей (СБП)</span>
+              </label>
+
+              <label class="radio-row">
+                <input type="radio" name="payment" value="cash" />
+                <span>Наличными или картой курьеру при получении</span>
+              </label>
+            </fieldset>
+
+            <div class="form-row">
+              <label for="order-comment">Комментарий к заказу</label>
+              <textarea
+                id="order-comment"
+                name="comment"
+                rows="4"
+                placeholder="Укажите код домофона, пожелания по декору или аллергии"
+              ></textarea>
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" name="confirm" required />
+              <span>Я подтверждаю правильность введённых данных заказа</span>
+            </label>
+
+            <button class="button" type="submit">Оформить заказ</button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>© 2026 Patisserie</p>
+        <p>Интернет-магазин учебного проекта</p>
+      </div>
+    </footer>
+  </body>
+</html>
